@@ -202,6 +202,40 @@
   );
   links.forEach((l) => { const s = $(l.getAttribute("href")); if (s) spy.observe(s); });
 
+  /* ---------- Scroll-reactive fog ---------- */
+  // Layers lag behind the scroll (parallax + inertia); scroll speed stirs them
+  // sideways in opposite directions and thickens the fog briefly.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const layers = [
+      { el: $(".fog__layer--far"), rate: 0.05, sway: -1, base: 0.03, tile: 1600 },
+      { el: $(".fog__layer--near"), rate: 0.12, sway: 1, base: 0.045, tile: 1200 },
+    ];
+    // Time-based exponential smoothing, so motion feels the same at 60Hz and 120Hz.
+    // Each value is the time (seconds) to close ~63% of the gap to its target.
+    const FOLLOW = 1.2, VEL = 0.5, STIR = 1.4;
+    const ease = (tau, dt) => 1 - Math.exp(-dt / tau);
+    let y = scrollY, lastY = scrollY, vel = 0, stir = 0, last = performance.now();
+    const tick = (now) => {
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
+      const target = scrollY;
+      vel += ((target - lastY) / (dt || 1 / 60) - vel) * ease(VEL, dt); // px/s, smoothed
+      lastY = target;
+      y += (target - y) * ease(FOLLOW, dt);                              // slow inertial glide
+      const want = Math.max(-1, Math.min(1, vel / 3000));
+      stir += (want - stir) * ease(STIR, dt);                            // stirring builds and settles softly
+      layers.forEach((l) => {
+        // Layer starts one tile above the viewport; shift it down by (tile - offset)
+        // so it rises as you scroll and wraps seamlessly without exposing an edge.
+        const ty = l.tile - ((y * l.rate) % l.tile);
+        const tx = stir * 40 * l.sway;
+        l.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+        l.el.style.opacity = (l.base * (1 + Math.abs(stir) * 0.5)).toFixed(4);
+      });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(
     (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }),

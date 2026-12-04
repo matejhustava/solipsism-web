@@ -90,6 +90,21 @@ section:nth-of-type(3n+2) .section__title::before { animation-duration: 5.7s; an
   80% { background-position: 71px 13px; }
 }
 
+/* Page fog: two parallax layers, moved by js/main.js on scroll */
+.fog { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fog__layer { position: absolute; inset: -1200px -10% 0; will-change: transform, opacity; }
+.fog__layer i {
+  position: absolute; inset: 0 -1200px 0 0; background: url("../assets/img/fog.svg") 0 0 / 1200px 1200px repeat;
+  animation: fog-drift 200s linear infinite;
+}
+.fog__layer--far { opacity: .03; }
+.fog__layer--far { top: -1600px; }
+.fog__layer--far i { background-size: 1600px 1600px; right: -1600px; animation: fog-drift-far 300s linear infinite; }
+.fog__layer--near { opacity: .045; }
+.fog__layer--near i { animation-direction: reverse; }
+@keyframes fog-drift { to { transform: translateX(-1200px); } }
+@keyframes fog-drift-far { to { transform: translateX(-1600px); } }
+
 /* Buttons */
 /* Ink strokes: hand-drawn SVG masks, coloured with background */
 :root { --ink: #4a4743; }
@@ -207,7 +222,11 @@ section:nth-of-type(3n+2) .section__title::before { animation-duration: 5.7s; an
 }
 .hero__fog span + span { bottom: 10%; height: 40%; animation-duration: 55s; animation-direction: alternate-reverse; opacity: .7; }
 @keyframes drift { from { transform: translateX(-15%); } to { transform: translateX(15%); } }
-.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); z-index: 1; }
+/* Fade hero fog out at the bottom with a mask (not a solid overlay) so the page fog shows through */
+.hero__fog {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
 .hero__scroll {
   position: absolute; z-index: 2; bottom: 2rem; left: 50%; width: 1px; height: 56px;
   background: linear-gradient(var(--muted), transparent); animation: scrollcue 2.4s ease-in-out infinite;
@@ -253,8 +272,9 @@ section:nth-of-type(3n+2) .section__title::before { animation-duration: 5.7s; an
   /* 66.5vw = the photo's natural 1200×798 ratio, so narrow screens show the whole image instead of cropping the sides */
   width: 100%; height: min(85vh, 760px, 66.5vw); object-fit: cover;
   filter: grayscale(.2) contrast(1.05);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 65%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 65%, transparent);
 }
-.about__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 18%, transparent 65%, var(--bg)); }
 .about__quote {
   position: absolute; z-index: 1; left: var(--pad); bottom: 12%;
   font: italic 400 clamp(1.8rem, 5vw, 3.6rem)/1.1 var(--serif);
@@ -271,12 +291,10 @@ section:nth-of-type(3n+2) .section__title::before { animation-duration: 5.7s; an
 .gallery__grid img:hover { filter: none; }
 .gallery__grid img { width: 100%; }
 .gallery__frame { position: relative; overflow: hidden; transition: max-height 1.2s var(--ease); }
-.gallery__frame::after {
-  content: ""; position: absolute; inset: auto 0 0; height: 45%; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(11, 11, 12, 0), var(--bg) 92%);
-  opacity: 0; transition: opacity .8s;
+.gallery__frame.is-collapsed {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 96%);
+  mask-image: linear-gradient(#000 55%, transparent 96%);
 }
-.gallery__frame.is-collapsed::after { opacity: 1; }
 .gallery__more { margin-top: 1.5rem; }
 
 /* ===== Video ===== */
