@@ -96,8 +96,8 @@ window.SITE = {
   ],
 
   merch: [
-    { title: "“Gallowswaltz” T-Shirt", img: "assets/img/merch-gallowswaltz.jpg", url: "https://solipsismband.bandcamp.com/merch/new-gallowswaltz-t-shirt" },
     { title: "Pedagogy for the Existentially Exhausted — CD", img: "assets/img/merch-pedagogy-cd.jpg", url: "https://solipsismband.bandcamp.com/album/pedagogy-for-the-existentially-exhausted" },
+    { title: "“Gallowswaltz” T-Shirt", img: "assets/img/merch-gallowswaltz.jpg", url: "https://solipsismband.bandcamp.com/merch/new-gallowswaltz-t-shirt" },
     { title: "“On Facing Outwards” T-Shirt", img: "assets/img/merch-facing-outwards.jpg", url: "https://solipsismband.bandcamp.com/merch/on-facing-outwards-t-shirt-2" },
     { title: "“Small Station” Tote Bag", img: "assets/img/merch-tote.jpg", url: "https://solipsismband.bandcamp.com/merch/small-station-tote-bag" },
   ],
