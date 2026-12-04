@@ -27,11 +27,36 @@
       animation: attic-in 3s var(--ease) both;
     }
     @keyframes attic-in { from { opacity: 0; transform: scale(1.03); filter: blur(6px); } }
-    .attic__ink { fill: #2f2e2b; }
+    .attic__ink { fill: #252422; }
     /* The ink catches the moonlight: a lit copy of the drawing, brightest near the window */
-    .attic__lit { opacity: var(--moon); }
-    .attic__glass { opacity: calc(.35 + var(--moon) * .65); }
-    .attic__shaft { opacity: calc(var(--moon) * .55); mix-blend-mode: screen; }
+    .attic__lit { opacity: calc(var(--moon) * .72); }
+    .attic__glass { opacity: calc(.25 + var(--moon) * .55); }
+    .attic__shaft { opacity: calc(var(--moon) * .42); mix-blend-mode: screen; }
+
+    /* The corners of the attic sink into darkness; only the window keeps it at bay */
+    .gloom {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(ellipse 48% 58% at 50% 50%, transparent 0, rgba(0, 0, 0, .3) 55%, rgba(0, 0, 0, .78) 100%);
+    }
+
+    /* Fog hanging in the attic air, drifting slowly through the moonlight */
+    .mist { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+    .mist span {
+      position: absolute; inset: 0 -100% 0 0;
+      background: url("assets/img/fog.svg") 0 50% / 1100px 1100px repeat-x;
+      -webkit-mask-image: linear-gradient(transparent 8%, #000 45%, #000 75%, transparent);
+      mask-image: linear-gradient(transparent 8%, #000 45%, #000 75%, transparent);
+      opacity: calc(.05 + var(--moon) * .07); animation: roll 120s linear infinite, breathe 17s ease-in-out infinite alternate;
+    }
+    .mist span:nth-child(2) { background-size: 1500px 1500px; background-position: 0 70%; animation-duration: 180s, 23s; animation-direction: reverse, alternate; }
+    .mist span:nth-child(3) {
+      background-size: 800px 800px; background-position: 0 30%; animation-duration: 95s, 13s;
+      -webkit-mask-image: radial-gradient(ellipse 30% 40% at 50% 50%, #000, transparent);
+      mask-image: radial-gradient(ellipse 30% 40% at 50% 50%, #000, transparent);
+      opacity: calc(var(--moon) * .14); mix-blend-mode: screen;
+    }
+    @keyframes breathe { from { filter: blur(0); } to { filter: blur(4px); } }
+    .attic__shadow { opacity: calc(var(--moon) * .55); }
     .attic__rope-lit { opacity: calc(.35 + var(--moon) * .65); }
 
     .quote {
@@ -105,12 +130,17 @@
     </g>
     <polygon class="attic__shaft" points="756,486 844,486 1090,1000 470,1000" fill="url(#shaft)" filter="url(#soft)"/>
 
+    <!-- The stool's shadow, thrown towards us by the window -->
+    <polygon class="attic__shadow" points="742,895 866,893 930,1000 690,1000" fill="#000" filter="url(#soft)"/>
+
     <g id="ink" class="attic__ink"></g>
     <use href="#ink" class="attic__lit" fill="url(#moonlit)"/>
 
     <g id="rope"></g>
   </svg>
 
+  <div class="gloom" aria-hidden="true"></div>
+  <div class="mist" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="you" aria-hidden="true"></div>
 
   <a class="home logo-mask" href="./" aria-label="Solipsism — home"></a>
@@ -205,7 +235,41 @@
     var beamY = 280, f6 = frame(.6), bt = (beamY - f6.ay) / (f6.by - f6.ay);
     var beamL = lerp(f6.ax, f6.lx, bt), beamR = lerp(f6.ax, f6.rx, bt);
     line(ink, beamL - 6, beamY, beamR + 6, beamY, 16);
-    paths(document.getElementById("ink"), ink);
+
+    /* ----- An old wooden stool on the floor, under the rope ----- */
+    // A ragged ellipse, for the round seat
+    function blob(cx, cy, rx, ry) {
+      var d = [];
+      for (var i = 0; i < 28; i++) {
+        var a = i / 28 * 6.283, j = rnd(.97, 1.03);
+        d.push((cx + Math.cos(a) * rx * j).toFixed(1) + " " + (cy + Math.sin(a) * ry * j).toFixed(1));
+      }
+      return "M" + d.join(" L") + " Z";
+    }
+    var SX = 803, SY = 770; // centre of the seat top
+    // Legs, splayed and not quite even: back pair first, then the front pair
+    line(ink, SX - 22, SY + 6, SX - 29, SY + 104, 7);
+    line(ink, SX + 22, SY + 6, SX + 30, SY + 102, 7);
+    line(ink, SX - 46, SY + 10, SX - 63, SY + 132, 9);
+    line(ink, SX + 46, SY + 10, SX + 64, SY + 127, 9);
+    // Stretchers between the legs
+    ink.push(stroke(SX - 26, SY + 66, SX + 26, SY + 65, 4));
+    line(ink, SX - 56, SY + 82, SX + 57, SY + 79, 5);
+    // Seat: its worn edge, then the top
+    var seatSide = blob(SX, SY + 8, 66, 16), seatTop = blob(SX, SY, 64, 15);
+    // Grain and an old crack across the top
+    var grain = [];
+    for (var gi = -2; gi <= 2; gi++) {
+      var gy = SY + gi * 4.5, gw = 56 - Math.abs(gi) * 10;
+      grain.push(stroke(SX - gw + rnd(0, 8), gy + rnd(-1, 1), SX + gw - rnd(0, 8), gy + rnd(-1, 1), 1.1));
+    }
+    grain.push(stroke(SX - 8, SY - 13, SX - 2, SY - 4, 1.6)); grain.push(stroke(SX - 2, SY - 4, SX + 6, SY + 2, 1.4));
+
+    var inkG = document.getElementById("ink");
+    paths(inkG, ink);
+    paths(inkG, [seatSide], "#1f1e1b");
+    paths(inkG, [seatTop]);
+    paths(inkG, grain, "#1b1a18");
 
     /* ----- The rope, drawn hanging straight down from (0, 0); it swings around that point ----- */
     // Standing rope, then the coiled knot, then the loop, which hangs right in front of the window
