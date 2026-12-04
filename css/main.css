@@ -90,6 +90,21 @@ section:nth-of-type(3n+2) .section__title::before { animation-duration: 5.7s; an
   80% { background-position: 71px 13px; }
 }
 
+/* Lamp carried by the cursor (desktop mice only, switched on by js/main.js).
+   Both layers are painted once and only moved, so following the mouse costs nothing:
+   a dusk that darkens the page everywhere except a pool around the pointer,
+   and a faint warm light in that pool that lifts the grain and fog. */
+.carry { position: fixed; inset: 0; z-index: 89; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.2s; }
+.carry.is-on { opacity: 1; }
+.carry span { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+.carry__dark {
+  width: 340vmax; height: 340vmax; margin: -170vmax 0 0 -170vmax;
+  background: radial-gradient(circle closest-side, transparent 0, transparent 7%, rgba(5, 5, 6, .12) 12%, rgba(5, 5, 6, .26) 22%);
+}
+.carry__glow {
+  width: 760px; height: 760px; margin: -380px 0 0 -380px; mix-blend-mode: screen;
+  background: radial-gradient(circle closest-side, rgba(240, 222, 190, .075), rgba(240, 222, 190, .03) 40%, transparent);
+}
 /* Page fog: two parallax layers, moved by js/main.js on scroll */
 .fog { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .fog__layer { position: absolute; inset: -1200px -10% 0; will-change: transform, opacity; }

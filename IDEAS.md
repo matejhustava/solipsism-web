@@ -4,7 +4,7 @@ Feature ideas for the site that fit its look: lamplit streets, fog, ink lamps, "
 
 ## Mood and atmosphere
 
-1. **Lamp cursor glow.** On desktop, the mouse carries a faint warm pool of light that lights up the grain and fog under it, like walking under a street lamp. The rest of the page stays a bit darker. It's cheap to build (one radial gradient) and gives a lot of mood.
+1. DONE **Lamp cursor glow.** On desktop, the mouse carries a faint warm pool of light that lights up the grain and fog under it, like walking under a street lamp. The rest of the page stays a bit darker. It's cheap to build (one radial gradient) and gives a lot of mood.
 2. **Flickering hero lamp.** Every 20–40 seconds the hero lamp stutters, like a failing sodium bulb. It happens rarely enough that people catch it by accident.
 3. **Night-aware page.** Between dusk and dawn in Banská Bystrica (worked out from the real sunset time), the site gets darker and foggier, and a small line appears: *"It is night in Banská Bystrica. Carpe noctem."* During the day it could say *"The lamps are off. Come back after dark."*
 4. DONE **"It's all in your head" mode.** A hidden toggle, maybe triggered by typing `solipsism` or clicking the about quote, that fades out everything except you, the cursor and the fog for a few seconds.

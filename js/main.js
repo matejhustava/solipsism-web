@@ -243,6 +243,31 @@
   );
   $$(".reveal").forEach((el) => io.observe(el));
 
+  /* ---------- Lamp carried by the cursor ---------- */
+  // Desktop mice only. The light trails the pointer a little, like a lamp in hand,
+  // breathes faintly, and the dusk lifts when the pointer leaves the window.
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const carry = $(".carry"), dark = $(".carry__dark"), glow = $(".carry__glow");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, running = false;
+    const place = (now) => {
+      x += (tx - x) * (still ? 1 : 0.14);
+      y += (ty - y) * (still ? 1 : 0.14);
+      const pos = `translate3d(${x}px, ${y}px, 0)`;
+      dark.style.transform = pos;
+      glow.style.transform = pos + (still ? "" : ` scale(${1 + Math.sin(now / 900) * 0.025})`);
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.3 || (!still && carry.classList.contains("is-on"))) requestAnimationFrame(place);
+      else running = false;
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX; ty = e.clientY;
+      if (!carry.classList.contains("is-on")) { x = tx; y = ty; carry.classList.add("is-on"); }
+      if (!running) { running = true; requestAnimationFrame(place); }
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => carry.classList.remove("is-on"));
+  }
+
   /* ---------- "It's all in your head": fade everything out, then open head.html ---------- */
   $("#in-your-head").addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
