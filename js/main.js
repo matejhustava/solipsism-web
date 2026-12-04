@@ -269,8 +269,8 @@
   }
 
   /* ---------- Hidden doors: fade everything out, then open the page ----------
-     "It's all in your head" → head.html, "Carpe noctem" → attic.html */
-  $$("#in-your-head, #carpe-noctem").forEach((door) => door.addEventListener("click", (e) => {
+     "It's all in your head" → head.html, "Carpe noctem" in About → attic.html, in the footer → mirror.html */
+  $$("#in-your-head, #carpe-noctem, #carpe-noctem-footer").forEach((door) => door.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     const href = e.currentTarget.href;

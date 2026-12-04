@@ -2,6 +2,7 @@
 //   Night.strings(STR)      pick EN/SK the same way the main site does
 //   Night.ink(el, text, o)  letters ink themselves in; returns the delay after the last one
 //   Night.lamp(button, o)   the street lamp: light, flicker, moths and dust
+//   Night.pen(seed)         ink drawing helpers for SVG scenes (attic, mirror)
 //   Night.fogFollow()       page fog leans slightly with the pointer
 (function () {
   "use strict";
@@ -162,6 +163,55 @@
     };
   }
 
+  // Drawing in ink, in the same hand as the lamp. A fixed seed keeps a drawing the same
+  // on every visit. Shapes are SVG path strings; paths() adds them to an SVG element.
+  function pen(seed) {
+    var NS = "http://www.w3.org/2000/svg";
+    function rnd(a, b) { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); }
+    // One stroke: a ribbon with ragged edges
+    function stroke(x1, y1, x2, y2, w) {
+      var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), n = Math.max(2, Math.round(len / 14));
+      var nx = -dy / len, ny = dx / len, L = [], R = [];
+      for (var i = 0; i <= n; i++) {
+        var t = i / n, along = rnd(-.6, .6), hw = w / 2 * rnd(.75, 1.2);
+        var px = x1 + dx * t + rnd(-.5, .5), py = y1 + dy * t + along;
+        L.push((px + nx * hw).toFixed(1) + " " + (py + ny * hw).toFixed(1));
+        R.unshift((px - nx * hw).toFixed(1) + " " + (py - ny * hw).toFixed(1));
+      }
+      return "M" + L.join(" L") + " L" + R.join(" L") + " Z";
+    }
+    // Two passes, slightly apart, like a brush going over a line twice
+    function line(d, x1, y1, x2, y2, w) {
+      d.push(stroke(x1, y1, x2, y2, w));
+      d.push(stroke(x1 + rnd(-1.5, 1.5), y1 + rnd(-1.5, 1.5), x2 + rnd(-1.5, 1.5), y2 + rnd(-1.5, 1.5), w * .8));
+    }
+    // A stroke through a list of [x, y] points; the segments overlap a little so the joins don't show
+    function trace(d, pts, w) {
+      for (var i = 0; i < pts.length - 1; i++) {
+        var a = pts[i], b = pts[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        var k = Math.min(w * .5, len * .15) / len, ex = (b[0] - a[0]) * k, ey = (b[1] - a[1]) * k;
+        d.push(stroke(a[0] - ex, a[1] - ey, b[0] + ex, b[1] + ey, w));
+      }
+    }
+    // A ragged filled ellipse
+    function blob(cx, cy, rx, ry) {
+      var d = [];
+      for (var i = 0; i < 28; i++) {
+        var a = i / 28 * 6.283, j = rnd(.97, 1.03);
+        d.push((cx + Math.cos(a) * rx * j).toFixed(1) + " " + (cy + Math.sin(a) * ry * j).toFixed(1));
+      }
+      return "M" + d.join(" L") + " Z";
+    }
+    function paths(parent, d, fill) {
+      d.forEach(function (p) {
+        var el = document.createElementNS(NS, "path");
+        el.setAttribute("d", p); if (fill) el.setAttribute("fill", fill);
+        parent.appendChild(el);
+      });
+    }
+    return { rnd: rnd, stroke: stroke, line: line, trace: trace, blob: blob, paths: paths };
+  }
+
   function fogFollow() {
     if (reduced) return;
     var fogs = document.querySelectorAll(".fog__layer");
@@ -173,5 +223,5 @@
     }, { passive: true });
   }
 
-  window.Night = { reduced: reduced, strings: strings, ink: ink, lamp: lamp, fogFollow: fogFollow };
+  window.Night = { reduced: reduced, strings: strings, ink: ink, lamp: lamp, pen: pen, fogFollow: fogFollow };
 })();

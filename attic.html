@@ -170,35 +170,9 @@
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.getElementById("attic"), body = document.body, reduced = Night.reduced;
 
-    // A fixed seed, so the drawing is the same every visit
-    var seed = 7;
-    function rnd(a, b) { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); }
-
-    // One inked stroke: a ribbon with ragged edges, in the same hand as the lamp drawing
-    function stroke(x1, y1, x2, y2, w) {
-      var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), n = Math.max(2, Math.round(len / 14));
-      var nx = -dy / len, ny = dx / len, L = [], R = [];
-      for (var i = 0; i <= n; i++) {
-        var t = i / n, along = rnd(-.6, .6), hw = w / 2 * rnd(.75, 1.2);
-        var px = x1 + dx * t + rnd(-.5, .5), py = y1 + dy * t + along;
-        L.push((px + nx * hw).toFixed(1) + " " + (py + ny * hw).toFixed(1));
-        R.unshift((px - nx * hw).toFixed(1) + " " + (py - ny * hw).toFixed(1));
-      }
-      return "M" + L.join(" L") + " L" + R.join(" L") + " Z";
-    }
-    // Two passes, slightly apart, like a brush going over a line twice
-    function line(d, x1, y1, x2, y2, w) {
-      d.push(stroke(x1, y1, x2, y2, w));
-      d.push(stroke(x1 + rnd(-1.5, 1.5), y1 + rnd(-1.5, 1.5), x2 + rnd(-1.5, 1.5), y2 + rnd(-1.5, 1.5), w * .8));
-    }
+    // Ink helpers from js/night.js; a fixed seed, so the drawing is the same every visit
+    var P = Night.pen(7), rnd = P.rnd, stroke = P.stroke, line = P.line, blob = P.blob, paths = P.paths;
     function lerp(a, b, t) { return a + (b - a) * t; }
-    function paths(parent, d, fill) {
-      d.forEach(function (p) {
-        var el = document.createElementNS(NS, "path");
-        el.setAttribute("d", p); if (fill) el.setAttribute("fill", fill);
-        parent.appendChild(el);
-      });
-    }
 
     /* ----- The attic, seen down its length towards the gable window ----- */
     var near = { ax: 800, ay: -60, lx: -200, rx: 1800, by: 1040 };
@@ -237,15 +211,6 @@
     line(ink, beamL - 6, beamY, beamR + 6, beamY, 16);
 
     /* ----- An old wooden stool on the floor, under the rope ----- */
-    // A ragged ellipse, for the round seat
-    function blob(cx, cy, rx, ry) {
-      var d = [];
-      for (var i = 0; i < 28; i++) {
-        var a = i / 28 * 6.283, j = rnd(.97, 1.03);
-        d.push((cx + Math.cos(a) * rx * j).toFixed(1) + " " + (cy + Math.sin(a) * ry * j).toFixed(1));
-      }
-      return "M" + d.join(" L") + " Z";
-    }
     var SX = 803, SY = 770; // centre of the seat top
     // Legs, splayed and not quite even: back pair first, then the front pair
     line(ink, SX - 22, SY + 6, SX - 29, SY + 104, 7);

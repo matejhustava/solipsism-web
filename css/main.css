@@ -306,9 +306,9 @@ body.is-leaving main, body.is-leaving .nav, body.is-leaving .footer { opacity: 0
 @media (min-width: 900px) { .about__cols { grid-template-columns: 1fr 1fr; gap: 6rem; } }
 .about__cols p:not(.lead) { color: #bdb8af; }
 .about__motto { font: italic 400 1.6rem/1 var(--serif); color: var(--accent) !important; margin-top: 2rem !important; }
-/* The motto is another quiet door, to attic.html */
-.about__motto a { text-decoration: none; transition: color .6s, text-shadow .6s; }
-.about__motto a:hover, .about__motto a:focus-visible {
+/* The motto is another quiet door, to attic.html; the one in the footer leads to mirror.html */
+.about__motto a, .footer__door { text-decoration: none; transition: color .6s, text-shadow .6s; }
+.about__motto a:hover, .about__motto a:focus-visible, .footer__door:hover, .footer__door:focus-visible {
   color: var(--text); text-shadow: 0 0 .5em rgba(126, 166, 200, .5);
   animation: lamp-flicker 3s linear infinite;
 }

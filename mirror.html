@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introspection — Solipsism</title>
+  <meta name="description" content="Introspection is the enemy of happiness.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap&subset=latin-ext">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/night.css">
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { cursor: default; --lit: 0; --rlit: 0; --u: 1; }
+
+    /* Arriving from the main page: the world has already gone dark */
+    .curtain { position: fixed; inset: 0; z-index: 80; background: #000; pointer-events: none; animation: lift 2.6s .2s ease-out forwards; }
+    @keyframes lift { to { opacity: 0; } }
+
+    /* The room: mirror, candle and bottle, all inked in one drawing */
+    .room {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible;
+      animation: room-in 3s var(--ease) both;
+    }
+    @keyframes room-in { from { opacity: 0; transform: scale(1.03); filter: blur(6px); } }
+    .room__ink { fill: #23221f; }
+    /* Everything catches the candle: a lit copy of the drawing, brightest near the flame */
+    .room__lit { opacity: calc(var(--lit) * .85); }
+    .room__halo { opacity: var(--lit); mix-blend-mode: screen; }
+    .room__flame { opacity: var(--lit); }
+    /* The candle's double in the glass, which keeps its own time */
+    .room__echo { opacity: calc(var(--rlit) * .55); }
+    .room__you { opacity: 0; transition: opacity 1.2s; }
+    .room__you.is-here { opacity: .5; }
+    .room__wax-lit { opacity: calc(.15 + var(--lit) * .85); }
+    .room__glint { opacity: calc(var(--lit) * .7); }
+    .room__shadow { opacity: calc(var(--lit) * .6); }
+
+    /* The corners of the room sink into darkness */
+    .gloom {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(ellipse 50% 62% at 50% 55%, transparent 0, rgba(0, 0, 0, .35) 55%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    /* A slip of paper stuck to the glass; placed over the drawing by script */
+    .note {
+      position: fixed; z-index: 5; left: 0; top: 0; margin: 0;
+      padding: calc(14px * var(--u)) calc(18px * var(--u)) calc(18px * var(--u));
+      font: italic 400 calc(27px * var(--u))/1.12 var(--serif); color: #1d1b17;
+      background: linear-gradient(170deg, #ddd3bc, #cbbfa4 60%, #b9ab8c);
+      clip-path: polygon(0 2%, 30% 0, 62% 1.5%, 100% 0, 99% 40%, 100% 100%, 74% 97%, 52% 100%, 23% 96%, 0 99%, 1% 55%);
+      transform: rotate(-2.5deg); transform-origin: 0 0;
+      filter: brightness(calc(.12 + var(--lit) * .55)) sepia(.25);
+      animation: note-in 2.5s 1.2s both;
+    }
+    @keyframes note-in { from { opacity: 0; } }
+
+    /* The candle is a button: blow it out, light it again */
+    .candle {
+      position: fixed; z-index: 6; left: 0; top: 0; border-radius: 40% 40% 10% 10%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .candle:focus-visible { outline-offset: 6px; }
+
+    .back {
+      position: fixed; z-index: 6; right: var(--pad); bottom: 2rem;
+      animation: fade 2s 4.6s both;
+    }
+
+    /* You: a faint light carried by the pointer */
+    .you {
+      position: fixed; z-index: 2; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px;
+      pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity 1.2s;
+      background: radial-gradient(circle, rgba(232, 228, 220, .06), rgba(232, 228, 220, .02) 35%, transparent 70%);
+      mix-blend-mode: screen; will-change: transform;
+    }
+    .you.is-here { opacity: 1; }
+
+    .smoke { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+
+    @media (max-width: 820px) {
+      .back { right: auto; left: 50%; transform: translateX(-50%); bottom: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fog" aria-hidden="true"><div class="fog__layer fog__layer--far"><i></i></div><div class="fog__layer fog__layer--near"><i></i></div></div>
+
+  <svg class="room" id="room" viewBox="0 0 1600 1000" aria-hidden="true">
+    <defs>
+      <radialGradient id="candlelit" gradientUnits="userSpaceOnUse" cx="691" cy="850" r="760">
+        <stop offset="0" stop-color="#f0dcb4"/>
+        <stop offset=".1" stop-color="#a88f6a"/>
+        <stop offset=".38" stop-color="#4d4438" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#3a3530" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="691" cy="852" r="620">
+        <stop offset="0" stop-color="#f2b65a" stop-opacity=".32"/>
+        <stop offset=".12" stop-color="#f2b65a" stop-opacity=".1"/>
+        <stop offset=".4" stop-color="#c9905a" stop-opacity=".03"/>
+        <stop offset="1" stop-color="#c9905a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="flameglow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff1d0" stop-opacity=".9"/>
+        <stop offset=".35" stop-color="#f6c36e" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#f2b65a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#15181b"/>
+        <stop offset="1" stop-color="#0b0c0e"/>
+      </linearGradient>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset=".25" stop-color="#e8e4dc" stop-opacity="0"/>
+        <stop offset=".38" stop-color="#e8e4dc" stop-opacity=".05"/>
+        <stop offset=".46" stop-color="#e8e4dc" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#e8e4dc" stop-opacity=".025"/>
+        <stop offset=".6" stop-color="#e8e4dc" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="you" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#e8e4dc" stop-opacity=".12"/>
+        <stop offset=".4" stop-color="#e8e4dc" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#e8e4dc" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="wax" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f3e2c0"/>
+        <stop offset=".5" stop-color="#b8a582"/>
+        <stop offset="1" stop-color="#5e5446"/>
+      </linearGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="blur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+      <clipPath id="pane"><path id="pane-shape"/></clipPath>
+      <clipPath id="bottle-clip"><path d="M873 958 L873 840 Q873 826 897 812 L897 780 L913 780 L913 812 Q937 826 937 840 L937 958 Z"/></clipPath>
+    </defs>
+
+    <!-- Wall and floor, behind everything else -->
+    <g id="back" class="room__ink"></g>
+    <use href="#back" class="room__lit" fill="url(#candlelit)"/>
+
+    <circle class="room__halo" cx="691" cy="852" r="620" fill="url(#halo)"/>
+    <!-- Warm pool on the floor, and the shadows thrown away from the flame -->
+    <ellipse class="room__halo" cx="700" cy="955" rx="260" ry="40" fill="url(#halo)"/>
+    <polygon class="room__shadow" points="937,952 937,900 1120,975 1100,990" fill="#000" filter="url(#soft)"/>
+
+    <!-- The glass, and what it shows -->
+    <g clip-path="url(#pane)">
+      <rect x="600" y="60" width="400" height="840" fill="url(#glass)"/>
+      <g id="spots" filter="url(#blur3)"></g>
+      <g class="room__echo">
+        <circle cx="694" cy="796" r="70" fill="url(#flameglow)"/>
+        <path d="M694 812 C687 806 689 794 694 784 C699 794 701 806 694 812 Z" fill="#f6c36e"/>
+      </g>
+      <circle class="room__you" id="you-echo" cx="800" cy="400" r="150" fill="url(#you)"/>
+      <rect x="600" y="60" width="400" height="840" fill="url(#sheen)"/>
+    </g>
+
+    <g id="ink" class="room__ink"></g>
+    <use href="#ink" class="room__lit" fill="url(#candlelit)"/>
+
+    <!-- Gin, half gone -->
+    <g clip-path="url(#bottle-clip)">
+      <rect x="870" y="770" width="70" height="190" fill="#9fb3ba" opacity=".05"/>
+      <rect x="870" y="894" width="70" height="66" fill="#b7c8cf" opacity=".12"/>
+      <rect class="room__glint" x="870" y="894" width="70" height="66" fill="#f2c98a" opacity=".1"/>
+    </g>
+    <g id="bottle"></g>
+
+    <!-- Candle -->
+    <g id="candle"></g>
+    <g class="room__flame" id="flame">
+      <circle cx="691" cy="852" r="34" fill="url(#flameglow)"/>
+      <path d="M691 877 C680 868 682 852 691 834 C700 852 702 868 691 877 Z" fill="#f2b65a" opacity=".9"/>
+      <path d="M691 876 C685 870 686 860 691 848 C696 860 697 870 691 876 Z" fill="#fff4dc"/>
+      <ellipse cx="691" cy="872" rx="3.5" ry="4" fill="#7e9fc4" opacity=".6"/>
+    </g>
+  </svg>
+
+  <div class="gloom" aria-hidden="true"></div>
+  <div class="you" aria-hidden="true"></div>
+
+  <a class="home logo-mask" href="./" aria-label="Solipsism — home"></a>
+
+  <main>
+    <h1 class="note" id="note"></h1>
+    <button class="candle" id="candle-btn"></button>
+  </main>
+
+  <a class="btn back" href="./#contact">Look away</a>
+
+  <div class="groundfog" aria-hidden="true"><span></span><span></span></div>
+
+  <script src="js/night.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var S = Night.strings({
+      en: { note: "Introspection is the enemy of happiness.", back: "Look away", on: "Candle. Blow it out", off: "Candle. Light it" },
+      sk: { note: "Introspekcia je nepriateľom šťastia.", back: "Odvráť zrak", on: "Sviečka. Sfúknuť", off: "Sviečka. Zapáliť" }
+    });
+    var note = document.getElementById("note"), btn = document.getElementById("candle-btn");
+    document.querySelector(".back").textContent = S.back;
+    note.setAttribute("aria-label", S.note);
+    Night.ink(note, S.note, { delay: 2.2, step: .06 });
+    Array.prototype.forEach.call(note.children, function (w) { w.setAttribute("aria-hidden", "true"); });
+
+    var svg = document.getElementById("room"), body = document.body, reduced = Night.reduced;
+    var P = Night.pen(11), rnd = P.rnd, stroke = P.stroke, line = P.line, trace = P.trace, blob = P.blob, paths = P.paths;
+
+    /* ----- The room: wall meets floor, old boards running towards us ----- */
+    var walls = [];
+    line(walls, -1200, 864, 2800, 864, 3); line(walls, -1200, 882, 2800, 882, 4);
+    for (var xb = -1600; xb <= 3200; xb += 170) walls.push(stroke(800 + (xb - 800) * .55, 884, xb, 1000, 2));
+    walls.push(stroke(-1200, 935, 2800, 938, 1.4));
+    paths(document.getElementById("back"), walls);
+    var ink = [];
+
+    /* ----- The mirror: tall, arched, in a heavy carved frame ----- */
+    var X0 = 610, X1 = 990, CY = 260, R = 190, B = 895;
+    function arch(i) {
+      var pts = [[X0 + i, B - i * .4], [X0 + i, CY]];
+      for (var k = 1; k < 24; k++) {
+        var a = Math.PI + k / 24 * Math.PI;
+        pts.push([800 + Math.cos(a) * (R - i), CY + Math.sin(a) * (R - i)]);
+      }
+      pts.push([X1 - i, CY], [X1 - i, B - i * .4]);
+      return pts;
+    }
+    function shape(pts) { return "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + " Z"; }
+    var outer = arch(0), inner = arch(34);
+    document.getElementById("pane-shape").setAttribute("d", shape(inner));
+    var frameBody = shape(outer) + " " + shape(inner);
+    trace(ink, outer.concat([outer[0]]), 7);
+    trace(ink, arch(12).concat([arch(12)[0]]), 2.5);
+    trace(ink, arch(22).concat([arch(22)[0]]), 2);
+    trace(ink, inner.concat([inner[0]]), 6);
+    // Carved crest: a fan in the middle, a scroll either side
+    for (var f = 0; f <= 8; f++) {
+      var fa = Math.PI + (f + .5) / 9.5 * Math.PI;
+      ink.push(stroke(800, 82, 800 + Math.cos(fa) * 46, 82 + Math.sin(fa) * 40, 3.2));
+    }
+    trace(ink, [[752, 84], [848, 84]], 4);
+    function scroll(cx, cy, dir, r0) {
+      var pts = [];
+      for (var t = 0; t <= 1; t += 1 / 26) {
+        var ang = t * 9.5, r = r0 * (1 - t * .85);
+        pts.push([cx + Math.cos(ang) * r * dir, cy + Math.sin(ang) * r]);
+      }
+      trace(ink, pts, 3.4);
+    }
+    scroll(722, 108, -1, 22); scroll(878, 108, 1, 22);
+    scroll(598, 262, -1, 14); scroll(1002, 262, 1, 14);
+    // Rosettes on the lower corners, and squat feet
+    [[627, 872], [973, 872]].forEach(function (c) {
+      for (var p = 0; p < 6; p++) {
+        var pa = p / 6 * 6.283;
+        ink.push(stroke(c[0], c[1], c[0] + Math.cos(pa) * 11, c[1] + Math.sin(pa) * 11, 4));
+      }
+    });
+    ink.push(blob(642, 902, 22, 8)); ink.push(blob(958, 902, 22, 8));
+
+    // Desilvering: the old glass going dark at its edges
+    var spots = [];
+    for (var s = 0; s < 26; s++) {
+      var side = rnd(0, 1), sx, sy;
+      if (side < .3) { sx = rnd(648, 670); sy = rnd(300, 855); }
+      else if (side < .6) { sx = rnd(930, 952); sy = rnd(300, 855); }
+      else if (side < .8) { sx = rnd(660, 940); sy = rnd(830, 858); }
+      else { var aa = rnd(3.3, 6.1); sx = 800 + Math.cos(aa) * 148; sy = CY + Math.sin(aa) * 148; }
+      spots.push(blob(sx, sy, rnd(6, 22), rnd(5, 18)));
+    }
+    paths(document.getElementById("spots"), spots, "#2b2a26");
+
+    var inkG = document.getElementById("ink");
+    var frame = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    frame.setAttribute("d", frameBody); frame.setAttribute("fill-rule", "evenodd"); frame.setAttribute("fill", "#1a1917");
+    inkG.appendChild(frame);
+    paths(inkG, ink);
+
+    /* ----- The bottle: square shoulders, an old label, the cap lying beside it ----- */
+    var bot = [], botG = document.getElementById("bottle");
+    trace(bot, [[873, 958], [873, 840], [885, 824], [897, 814], [897, 780], [913, 780], [913, 814], [925, 824], [937, 840], [937, 958], [873, 958]], 3);
+    bot.push(stroke(894, 777, 916, 777, 6));
+    bot.push(stroke(875, 894, 935, 893, 1.6)); // where the gin stops
+    paths(botG, bot, "#3a3833");
+    var tag = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    tag.setAttribute("d", "M880 862 L930 861 L931 900 L912 902 L905 896 L880 903 Z");
+    tag.setAttribute("fill", "#4a4438"); botG.appendChild(tag);
+    var gin = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    gin.setAttribute("x", "905"); gin.setAttribute("y", "884"); gin.setAttribute("text-anchor", "middle");
+    gin.setAttribute("font-family", "Cormorant Garamond, Georgia, serif"); gin.setAttribute("font-size", "13");
+    gin.setAttribute("letter-spacing", "3"); gin.setAttribute("fill", "#1d1b17"); gin.textContent = "GIN";
+    botG.appendChild(gin);
+    var glint = [];
+    glint.push(stroke(879, 846, 879, 952, 3)); glint.push(stroke(899, 784, 899, 810, 2));
+    var glintG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    glintG.setAttribute("class", "room__glint"); botG.appendChild(glintG);
+    paths(glintG, glint, "#f2d3a0");
+    paths(botG, [blob(966, 962, 11, 5)], "#3a3833");
+
+    /* ----- The candle: a stub in a saucer, wax run down its side ----- */
+    var candleG = document.getElementById("candle"), wax = [], drips = [];
+    paths(candleG, [blob(690, 952, 42, 10)], "#2a2824");
+    paths(candleG, [blob(690, 948, 30, 6)], "#1d1c19");
+    wax.push("M677 948 L677 892 L683 888 L688 891 L694 886 L699 890 L703 889 L703 948 Z");
+    drips.push(stroke(679, 890, 678, 922, 5)); drips.push(stroke(701, 891, 702, 910, 4));
+    drips.push(stroke(694, 888, 695, 900, 3)); drips.push(blob(684, 947, 10, 4));
+    paths(candleG, wax.concat(drips), "#4d463b");
+    var waxLit = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    waxLit.setAttribute("class", "room__wax-lit"); candleG.appendChild(waxLit);
+    paths(waxLit, wax.concat(drips), "url(#wax)");
+    paths(candleG, [stroke(690.5, 889, 691, 875, 2)], "#141311");
+
+    /* ----- Light: the candle breathes and stutters; its double in the glass keeps its own time ----- */
+    var flame = document.getElementById("flame");
+    var lit = reduced ? 1 : 0, rlit = reduced ? 1 : 0, on = true, agitation = 0, wind = 0;
+    var echoOn = true, echoAt = 0, realAt = 0;
+    body.style.setProperty("--lit", lit); body.style.setProperty("--rlit", rlit);
+
+    function label() {
+      btn.setAttribute("aria-pressed", on);
+      btn.setAttribute("aria-label", on ? S.on : S.off);
+    }
+    label();
+
+    // Smoke after the flame dies
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), smoke = [], dpr = 1, ctm;
+    cv.className = "smoke"; cv.setAttribute("aria-hidden", "true"); body.appendChild(cv);
+
+    function toScreen(x, y) { var p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(ctm); }
+    function toSvg(x, y) { var p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(ctm.inverse()); }
+    function measure() {
+      // Always fit the whole height: crop the sides on narrow screens, leave them dark on wide ones
+      svg.setAttribute("preserveAspectRatio", "xMidYMid " + (innerWidth / innerHeight < 1.6 ? "slice" : "meet"));
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+      cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+      ctm = svg.getScreenCTM();
+      body.style.setProperty("--u", ctm.a.toFixed(3));
+      var n = toScreen(684, 318);
+      note.style.left = n.x + "px"; note.style.top = n.y + "px"; note.style.width = (236 * ctm.a) + "px";
+      var c0 = toScreen(660, 826), c1 = toScreen(722, 958);
+      btn.style.left = c0.x + "px"; btn.style.top = c0.y + "px";
+      btn.style.width = (c1.x - c0.x) + "px"; btn.style.height = (c1.y - c0.y) + "px";
+    }
+    measure();
+    addEventListener("resize", measure);
+
+    btn.addEventListener("click", function () {
+      on = !on; label();
+      var now = performance.now();
+      if (on) {
+        // The one in the glass catches first
+        echoAt = now; realAt = now + 500;
+      } else {
+        realAt = now; echoAt = now + 1600;
+        for (var i = 0; i < 40; i++) smoke.push({ x: 691 + rnd(-1, 1), y: 874, vx: rnd(-6, 6), vy: rnd(-40, -22), life: 0, max: rnd(2.5, 5), r: rnd(2, 4), d: i * .05 });
+      }
+      if (reduced) {
+        body.style.setProperty("--lit", on ? 1 : 0); body.style.setProperty("--rlit", on ? 1 : 0);
+      }
+    });
+
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min((now - last) / 1000, .05); last = now;
+      var realOn = on ? now >= realAt : now < realAt;
+      var echoLit = on ? now >= echoAt : now < echoAt;
+
+      agitation = Math.max(0, agitation - dt * 1.1);
+      wind *= Math.pow(.15, dt);
+      var noise = Math.sin(now / 130) * .03 + Math.sin(now / 47) * .02 + Math.sin(now / 611) * .04;
+      var target = realOn ? .86 + noise - agitation * .25 : 0;
+      if (realOn && Math.random() < (agitation * agitation * 6 + .15) * dt) target *= rnd(.3, .7);
+      lit += (target - lit) * Math.min(1, dt * (realOn ? 14 : 9));
+      var rt = echoLit ? .86 + Math.sin(now / 173) * .04 : 0;
+      rlit += (rt - rlit) * Math.min(1, dt * 9);
+      body.style.setProperty("--lit", lit.toFixed(3));
+      body.style.setProperty("--rlit", rlit.toFixed(3));
+
+      // The flame leans, stretches and shivers
+      var lean = Math.sin(now / 410) * 2.5 + Math.sin(now / 97) * 1.2 + wind;
+      var sy = .85 + lit * .18 + Math.sin(now / 63) * .04 + agitation * .2, sx = 1 - (sy - 1) * .5;
+      flame.setAttribute("transform", "translate(691 877) skewX(" + lean.toFixed(2) + ") scale(" + sx.toFixed(3) + " " + sy.toFixed(3) + ") translate(-691 -877)");
+
+      ctx.setTransform(ctm.a * dpr, ctm.b * dpr, ctm.c * dpr, ctm.d * dpr, ctm.e * dpr, ctm.f * dpr);
+      ctx.clearRect(-3000, -3000, 8000, 8000);
+      for (var i = smoke.length - 1; i >= 0; i--) {
+        var m = smoke[i];
+        if (m.d > 0) { m.d -= dt; continue; }
+        m.life += dt;
+        if (m.life > m.max) { smoke.splice(i, 1); continue; }
+        m.vx += Math.sin(now / 300 + i) * 8 * dt; m.x += m.vx * dt; m.y += m.vy * dt; m.r += dt * 5;
+        var al = (1 - m.life / m.max) * .1;
+        ctx.fillStyle = "rgba(205,202,196," + al.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!reduced) setTimeout(function () { requestAnimationFrame(function (t) { last = t; tick(t); }); }, 600);
+
+    Night.fogFollow();
+
+    // You: a faint light, and its reflection in the glass. Moving close to the flame makes it gutter.
+    var you = document.querySelector(".you"), echo = document.getElementById("you-echo"), lx = 0, lt = 0;
+    addEventListener("pointermove", function (e) {
+      you.classList.add("is-here"); echo.classList.add("is-here");
+      you.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+      var p = toSvg(e.clientX, e.clientY);
+      echo.setAttribute("cx", (800 + (p.x - 800) * .85).toFixed(1)); echo.setAttribute("cy", (p.y * .9).toFixed(1));
+      var now = performance.now(), dt = Math.max(16, now - lt);
+      var vx = lt ? (e.clientX - lx) / dt * 1000 : 0;
+      lx = e.clientX; lt = now;
+      var near = Math.max(0, 1 - Math.hypot(p.x - 691, p.y - 856) / 160);
+      if (!near || reduced) return;
+      agitation = Math.min(1, Math.max(agitation, near * (.3 + Math.min(1, Math.abs(vx) / 900) * .7)));
+      wind = Math.max(-25, Math.min(25, wind + vx / ctm.a * near * .004));
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () {
+      you.classList.remove("is-here"); echo.classList.remove("is-here");
+    });
+  })();
+  </script>
+</body>
+</html>
