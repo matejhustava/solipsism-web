@@ -27,9 +27,5 @@ Feature ideas for the site that fit its look: lamplit streets, fog, ink lamps, "
 ## Small polish
 
 11. DONE **Custom 404 page.** *"There is nothing here. There was never anything here."* with the fog and one lamp.
-12. **Console easter egg.** The ASCII logo and *Carpe noctem* printed in devtools.
+12. DONE **Console easter egg.** The ASCII logo and *Carpe noctem* printed in devtools.
 13. **Reduced-motion and save-data respect.** If the visitor's device asks for less motion or less data, turn off the fog and grain animation.
-
-## Suggested first picks
-
-1, 3, 7 and 11: they fit the identity best for little effort.

@@ -279,6 +279,40 @@
   // Coming back with the browser's back button restores the page from cache: undo the fade
   addEventListener("pageshow", () => document.body.classList.remove("is-leaving"));
 
+  /* ---------- Console easter egg: the logo in ASCII, for whoever opens devtools ---------- */
+  const LOGO_ASCII = `
+                                     -
+          .+#-         .---    :     :   :  :.                -==.   .
+         =@#-#.    -:  +=-:%:.  -  - :     -.        :%=*+  .*-+@*=..%-
+         %@: :+:  -+*+  -. %- . .= : -  - -. .  .=   :#*-----.  #= *+*
+         #@.   :==++*:    *=.=* :-= .=:=:-: : :.*#-     :::    .#.**+*
+         :##:          ::=@.:%*+::--:----::.:-..#+.=*.       :**::#*.*:-*-
+     :-==  .+++=     :+#::@+ -#+:-:@*=--==--.::#@:*%-*=+-: =*=.      .+++.
+    .::--.-.   :++  *@-=+ +@#:=@+::-+*==--=#*+-@+.=#: := +%*     :== -=-
+      *-==:+-    +#:@*  #*+-#%:%#:*##: :%**%:*++%++ -=++-@%    .*+::=.--
+ .    .-=-=-*    :@%-%. +%+ +%-+%-+%+. +#-.+#+.#=:#--#+*+@#     :=*:    .==.
+::+--=  --+    .*%@=+@+ :#=#+.=%: .+%= =+%+. :%=*=%=.*%. *@+--:=-+-  .**++-=
+  ::=*   -++==-*@+.  #*+==:=* *#. .+#-:#-:++#++:*-.:+#: . -%*+-*..+*+=%.
+   :+*=:  .+*+@*=:.- =%= =#-.  #.  : #*  +*==+= .+: :*=+**+-+@%*-+%..=+.
+   =*++@%.%#@##+=*=+=*+  +#   -# -* +*@:::-*   ..+   .:  .==#+++%:*%:
+      ##. =%=.=*-*:==.  =*-. .-=#-  -#@+ .:=.  +=-.=.+*==.=+:  -%:*#:
+      -+#*+#= .*=+=--=-=+#++=#--+ :=+-#= -. :++=-:*+*-* .:=-   .#@=
+        :#      --  ++=.-=+ -- ...+%+:%.-+*.:.+===#.:-.  :: :    -
+         :      -:- :.-- .=*- --.==-%%*.:==:-+=-   -*==--:--:
+              .:. .::- =:   =-: .++-:@= -:-::+  -:-=+
+                      .==.-=+ #::: ..+=:+* .+. .=
+                        --. =+*... =-:+:  .:++++.
+                                 : :. +  ..
+                                     .:
+                                      -`;
+  console.log(
+    "%c" + LOGO_ASCII + "\n\n%cIt's all in your head.\n%cCarpe noctem.\n\n%cYou found the back door. There is another one: " + new URL("head.html", location.href).href,
+    "font: 11px/1.15 ui-monospace, Menlo, monospace; color: #8a8780;",
+    "font: italic 20px Georgia, serif; color: #e8e4dc;",
+    "font: 15px Georgia, serif; color: #7ea6c8; letter-spacing: .2em;",
+    "font: italic 12px Georgia, serif; color: #8a8780;"
+  );
+
   /* ---------- Misc ---------- */
   $("#copy-bio").addEventListener("click", async (e) => {
     await navigator.clipboard.writeText($("#bio-short").textContent);
