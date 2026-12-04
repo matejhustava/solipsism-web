@@ -173,17 +173,14 @@
   const nav = $("#nav");
   const toggle = $(".nav__toggle");
   const menu = $("#nav-menu");
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
+  const setMenu = (open) => {
     toggle.setAttribute("aria-expanded", open);
     menu.classList.toggle("is-open", open);
+    nav.classList.toggle("is-menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
-  });
-  $$("a", menu).forEach((a) => a.addEventListener("click", () => {
-    toggle.setAttribute("aria-expanded", "false");
-    menu.classList.remove("is-open");
-    document.body.style.overflow = "";
-  }));
+  };
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
   const onScroll = () => {
     const past = window.scrollY > window.innerHeight * 0.6;
     nav.classList.toggle("is-solid", past);
