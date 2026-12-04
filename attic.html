@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carpe noctem — Solipsism</title>
+  <meta name="description" content="You found the rope.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap&subset=latin-ext">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/night.css">
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { cursor: default; --moon: .8; }
+
+    /* Arriving from the main page: the world has already gone dark */
+    .curtain { position: fixed; inset: 0; z-index: 80; background: #000; pointer-events: none; animation: lift 2.6s .2s ease-out forwards; }
+    @keyframes lift { to { opacity: 0; } }
+
+    /* The attic: rafters, the gable window, the beam and the rope, all inked in one drawing */
+    .attic {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1;
+      animation: attic-in 3s var(--ease) both;
+    }
+    @keyframes attic-in { from { opacity: 0; transform: scale(1.03); filter: blur(6px); } }
+    .attic__ink { fill: #2f2e2b; }
+    /* The ink catches the moonlight: a lit copy of the drawing, brightest near the window */
+    .attic__lit { opacity: var(--moon); }
+    .attic__glass { opacity: calc(.35 + var(--moon) * .65); }
+    .attic__shaft { opacity: calc(var(--moon) * .55); mix-blend-mode: screen; }
+    .attic__rope-lit { opacity: calc(.35 + var(--moon) * .65); }
+
+    .quote {
+      --qs: clamp(2.2rem, 5vw, 4.6rem);
+      position: fixed; z-index: 5; margin: 0;
+      right: calc(50% + clamp(3rem, 7vw, 7rem)); top: 38svh; max-width: 40vw; text-align: right;
+      font: italic 400 var(--qs)/1.05 var(--serif);
+      color: rgba(232, 228, 220, calc(.35 + var(--moon) * .65));
+      text-shadow: 0 0 .6em rgba(126, 166, 200, calc(var(--moon) * .3));
+    }
+
+    .back {
+      position: fixed; z-index: 6; right: var(--pad); bottom: 2rem;
+      animation: fade 2s 4.6s both;
+    }
+
+    /* You: a faint light carried by the pointer */
+    .you {
+      position: fixed; z-index: 2; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px;
+      pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity 1.2s;
+      background: radial-gradient(circle, rgba(232, 228, 220, .07), rgba(232, 228, 220, .025) 35%, transparent 70%);
+      mix-blend-mode: screen; will-change: transform;
+    }
+    .you.is-here { opacity: 1; }
+
+    /* Dust drifting through the moonlight */
+    .motes { z-index: 3; }
+
+    @media (max-width: 820px) {
+      .quote { --qs: clamp(2.1rem, 9.5vw, 3rem); right: var(--pad); left: var(--pad); top: 6.5rem; max-width: none; text-align: center; }
+      .back { right: auto; left: 50%; transform: translateX(-50%); bottom: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fog" aria-hidden="true"><div class="fog__layer fog__layer--far"><i></i></div><div class="fog__layer fog__layer--near"><i></i></div></div>
+
+  <svg class="attic" id="attic" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="moonlit" gradientUnits="userSpaceOnUse" cx="800" cy="500" r="820">
+        <stop offset="0" stop-color="#b9c6d1"/>
+        <stop offset=".14" stop-color="#6d7a86"/>
+        <stop offset=".42" stop-color="#3a3936" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#3a3936" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glass" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#e8eef3"/>
+        <stop offset=".55" stop-color="#a9bccb"/>
+        <stop offset="1" stop-color="#6d8396"/>
+      </radialGradient>
+      <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="800" cy="500" r="420">
+        <stop offset="0" stop-color="#7ea6c8" stop-opacity=".3"/>
+        <stop offset=".3" stop-color="#7ea6c8" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#7ea6c8" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b9c6d1" stop-opacity=".5"/>
+        <stop offset=".6" stop-color="#7ea6c8" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#7ea6c8" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+      <clipPath id="pane"><circle cx="800" cy="500" r="52"/></clipPath>
+    </defs>
+
+    <circle class="attic__lit" cx="800" cy="500" r="420" fill="url(#glow)"/>
+    <g class="attic__glass">
+      <circle cx="800" cy="500" r="52" fill="url(#glass)"/>
+      <circle cx="822" cy="482" r="17" fill="#f4f6f8" clip-path="url(#pane)"/>
+    </g>
+    <polygon class="attic__shaft" points="756,486 844,486 1090,1000 470,1000" fill="url(#shaft)" filter="url(#soft)"/>
+
+    <g id="ink" class="attic__ink"></g>
+    <use href="#ink" class="attic__lit" fill="url(#moonlit)"/>
+
+    <g id="rope"></g>
+  </svg>
+
+  <div class="you" aria-hidden="true"></div>
+
+  <a class="home logo-mask" href="./" aria-label="Solipsism — home"></a>
+
+  <main>
+    <h1 class="quote" data-t="found"></h1>
+  </main>
+
+  <a class="btn back" href="./#about" data-t="back">Not using it now</a>
+
+  <div class="groundfog" aria-hidden="true"><span></span><span></span></div>
+
+  <script src="js/night.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var S = Night.strings({
+      en: { found: "You found the rope.", back: "Not using it now" },
+      sk: { found: "Našiel si povraz.", back: "Teraz ho nepoužijem" }
+    });
+    var quote = document.querySelector(".quote");
+    document.querySelector(".back").textContent = S.back;
+    quote.setAttribute("aria-label", S.found);
+    Night.ink(quote, S.found, { delay: 1.8, step: .06 });
+    Array.prototype.forEach.call(quote.children, function (w) { w.setAttribute("aria-hidden", "true"); });
+
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.getElementById("attic"), body = document.body, reduced = Night.reduced;
+
+    // A fixed seed, so the drawing is the same every visit
+    var seed = 7;
+    function rnd(a, b) { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); }
+
+    // One inked stroke: a ribbon with ragged edges, in the same hand as the lamp drawing
+    function stroke(x1, y1, x2, y2, w) {
+      var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), n = Math.max(2, Math.round(len / 14));
+      var nx = -dy / len, ny = dx / len, L = [], R = [];
+      for (var i = 0; i <= n; i++) {
+        var t = i / n, along = rnd(-.6, .6), hw = w / 2 * rnd(.75, 1.2);
+        var px = x1 + dx * t + rnd(-.5, .5), py = y1 + dy * t + along;
+        L.push((px + nx * hw).toFixed(1) + " " + (py + ny * hw).toFixed(1));
+        R.unshift((px - nx * hw).toFixed(1) + " " + (py - ny * hw).toFixed(1));
+      }
+      return "M" + L.join(" L") + " L" + R.join(" L") + " Z";
+    }
+    // Two passes, slightly apart, like a brush going over a line twice
+    function line(d, x1, y1, x2, y2, w) {
+      d.push(stroke(x1, y1, x2, y2, w));
+      d.push(stroke(x1 + rnd(-1.5, 1.5), y1 + rnd(-1.5, 1.5), x2 + rnd(-1.5, 1.5), y2 + rnd(-1.5, 1.5), w * .8));
+    }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function paths(parent, d, fill) {
+      d.forEach(function (p) {
+        var el = document.createElementNS(NS, "path");
+        el.setAttribute("d", p); if (fill) el.setAttribute("fill", fill);
+        parent.appendChild(el);
+      });
+    }
+
+    /* ----- The attic, seen down its length towards the gable window ----- */
+    var near = { ax: 800, ay: -60, lx: -200, rx: 1800, by: 1040 };
+    var far = { ax: 800, ay: 200, lx: 400, rx: 1200, by: 760 };
+    function frame(s) {
+      return { ax: 800, ay: lerp(near.ay, far.ay, s), lx: lerp(near.lx, far.lx, s), rx: lerp(near.rx, far.rx, s), by: lerp(near.by, far.by, s) };
+    }
+    var ink = [], depths = [0, .38, .6, .75, .86, .94];
+    depths.forEach(function (s) {
+      var f = frame(s), w = lerp(46, 9, s);
+      line(ink, f.ax, f.ay, f.lx, f.by, w);
+      line(ink, f.ax, f.ay, f.rx, f.by, w);
+    });
+    // Far gable wall
+    var g = frame(1);
+    line(ink, g.ax, g.ay, g.lx, g.by, 6); line(ink, g.ax, g.ay, g.rx, g.by, 6); line(ink, g.lx, g.by, g.rx, g.by, 4);
+    // Purlins and the floor edges run away from us
+    [.25, .55].forEach(function (k) {
+      line(ink, lerp(near.ax, near.lx, k), lerp(near.ay, near.by, k), lerp(far.ax, far.lx, k), lerp(far.ay, far.by, k), 5);
+      line(ink, lerp(near.ax, near.rx, k), lerp(near.ay, near.by, k), lerp(far.ax, far.rx, k), lerp(far.ay, far.by, k), 5);
+    });
+    // Floorboards
+    for (var b = 1; b < 8; b++) {
+      var k = b / 8;
+      ink.push(stroke(lerp(far.lx, far.rx, k), far.by, lerp(near.lx, near.rx, k), near.by, 2.2));
+    }
+    // Window frame and mullions
+    for (var a = 0; a < 18; a++) {
+      var a1 = a / 18 * 6.283, a2 = (a + 1) / 18 * 6.283;
+      ink.push(stroke(800 + Math.cos(a1) * 56, 500 + Math.sin(a1) * 56, 800 + Math.cos(a2) * 56, 500 + Math.sin(a2) * 56, 7));
+    }
+    line(ink, 800, 446, 800, 554, 4); line(ink, 746, 500, 854, 500, 4);
+    // The collar beam the rope hangs from
+    var beamY = 280, f6 = frame(.6), bt = (beamY - f6.ay) / (f6.by - f6.ay);
+    var beamL = lerp(f6.ax, f6.lx, bt), beamR = lerp(f6.ax, f6.rx, bt);
+    line(ink, beamL - 6, beamY, beamR + 6, beamY, 16);
+    paths(document.getElementById("ink"), ink);
+
+    /* ----- The rope, drawn hanging straight down from (0, 0); it swings around that point ----- */
+    // Standing rope, then the coiled knot, then the loop, which hangs right in front of the window
+    var KNOT = 100, COIL = 60, LOOP_W = 46, LOOP_H = 68;
+    var LOOP_TOP = KNOT + COIL, LEN = LOOP_TOP + LOOP_H * 2, AX = 800, AY = beamY + 8;
+    var rope = document.getElementById("rope");
+    rope.setAttribute("transform", "translate(" + AX + " " + AY + ")");
+    var swing = document.createElementNS(NS, "g");
+    rope.appendChild(swing);
+    var core = [], lit = [], lay = [], wraps = [];
+    core.push(stroke(0, -4, 0, KNOT + 4, 10)); core.push(stroke(.6, -4, .4, KNOT + 4, 8));
+    lit.push(stroke(2, 0, 2, KNOT, 3));
+    for (var y = 4; y < KNOT - 4; y += 8.5) lay.push(stroke(-5, y, 5, y + 6, 1.5));
+    // The loop: a teardrop, narrow where it leaves the coils
+    var loop = [], steps = 30;
+    for (var s = 0; s <= steps; s++) {
+      var a = s / steps * 6.283;
+      loop.push([LOOP_W * Math.sin(a) * Math.pow(Math.sin(a / 2), .7), LOOP_TOP + LOOP_H * (1 - Math.cos(a))]);
+    }
+    for (s = 0; s < steps; s++) {
+      var p0 = loop[s], p1 = loop[s + 1], ex = (p1[0] - p0[0]) * .15, ey = (p1[1] - p0[1]) * .15;
+      core.push(stroke(p0[0] - ex, p0[1] - ey, p1[0] + ex, p1[1] + ey, rnd(8, 10)));
+      if (s % 2) lay.push(stroke(p0[0] - 3, p0[1] - 3, p1[0] + 3, p1[1] + 3, 1.2));
+      if (p0[0] > 4) lit.push(stroke(p0[0] + 2, p0[1], p1[0] + 2, p1[1], 2.4));
+    }
+    // The coils, wound tight around both strands
+    core.push(stroke(0, KNOT, 0, LOOP_TOP + 4, 20)); core.push(stroke(.5, KNOT + 2, -.5, LOOP_TOP + 2, 18));
+    for (y = KNOT + 3; y < LOOP_TOP; y += COIL / 8) {
+      lay.push(stroke(-10, y + rnd(-.5, .5), 10, y + 2 + rnd(-.5, .5), 1.8));
+      lit.push(stroke(3, y + 3, 9, y + 4, 2.2));
+    }
+    // The working end, poking out above the coils
+    core.push(stroke(4, KNOT + 4, 9, KNOT - 10, 6));
+    for (var fz = 0; fz < 4; fz++) core.push(stroke(9, KNOT - 10, 9 + rnd(-3, 5), KNOT - rnd(14, 20), rnd(1, 1.6)));
+    paths(swing, core, "#4c4842");
+    var litG = document.createElementNS(NS, "g"); litG.setAttribute("class", "attic__rope-lit"); swing.appendChild(litG);
+    paths(litG, lit, "#9aa6b0");
+    paths(swing, lay, "#1b1a18");
+    // Turns around the beam, which stay put
+    for (var wr = 0; wr < 3; wr++) {
+      var wx = -9 + wr * 7;
+      wraps.push(stroke(wx - 5, -24, wx + 5, -2, 5));
+    }
+    paths(rope, wraps, "#4c4842");
+
+    /* ----- Moonlight: clouds drift past now and then ----- */
+    var moon = .8, cloud = 0, nextCloud = performance.now() + 9000;
+
+    /* ----- Swing: a damped pendulum, nudged by a draught and by you ----- */
+    var theta = reduced ? 0 : .07, omega = 0, W0 = 2.5; // ~2.5 s period
+    var pts = [], dpr = 1, ctm;
+    var cv = document.createElement("canvas");
+    cv.className = "motes"; cv.setAttribute("aria-hidden", "true");
+    body.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    function measure() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+      cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+      ctm = svg.getScreenCTM();
+    }
+    measure();
+    addEventListener("resize", measure);
+    for (var i = 0; i < 80; i++) pts.push({ t: Math.random(), u: Math.random() * 2 - 1, v: .01 + Math.random() * .025, sw: Math.random() * 6.3, s: .6 + Math.random() * 1.6 });
+
+    function toSvg(x, y) {
+      var p = svg.createSVGPoint(); p.x = x; p.y = y;
+      return p.matrixTransform(ctm.inverse());
+    }
+    function nudge(sx, vx) {
+      var p = toSvg(sx.x, sx.y);
+      var rx = AX + Math.sin(theta) * (p.y - AY);
+      var reach = p.y - AY > KNOT ? LOOP_W + 12 : 28;
+      if (p.y < AY || p.y > AY + LEN + 20 || Math.abs(p.x - rx) > reach) return;
+      omega += vx * (p.y - AY) / LEN * .0009;
+    }
+
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min((now - last) / 1000, .05); last = now;
+
+      if (now > nextCloud) { cloud = Math.random() * .55 + .2; nextCloud = now + 7000 + Math.random() * 14000; }
+      cloud = Math.max(0, cloud - dt * .05);
+      var mt = .82 - cloud + Math.sin(now / 2300) * .04;
+      moon += (mt - moon) * Math.min(1, dt * 1.2);
+      body.style.setProperty("--moon", moon.toFixed(3));
+
+      var draught = .014 * Math.sin(now / 1000 * W0 * .97) * (.6 + .4 * Math.sin(now / 5300));
+      omega += (-W0 * W0 * Math.sin(theta) - .22 * omega + draught * W0 * W0) * dt;
+      theta += omega * dt;
+      swing.setAttribute("transform", "rotate(" + (theta * 57.2958).toFixed(3) + ")");
+
+      // Dust in the shaft of moonlight, drawn in the drawing's own coordinates
+      ctx.setTransform(ctm.a * dpr, ctm.b * dpr, ctm.c * dpr, ctm.d * dpr, ctm.e * dpr, ctm.f * dpr);
+      ctx.clearRect(-2000, -2000, 6000, 6000);
+      for (var j = 0; j < pts.length; j++) {
+        var d = pts[j];
+        d.t += d.v * dt; d.sw += dt * .6;
+        if (d.t > 1) { d.t = 0; d.u = Math.random() * 2 - 1; }
+        var py = 490 + d.t * 500, half = 44 + d.t * 266;
+        var px = 800 + d.u * half + Math.sin(d.sw) * 8;
+        var al = (1 - Math.abs(d.u)) * (1 - d.t * .7) * moon * .5;
+        if (al < .01) continue;
+        ctx.fillStyle = "rgba(220,232,242," + al.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(px, py, d.s, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!reduced) requestAnimationFrame(function (t) { last = t; tick(t); });
+
+    Night.fogFollow();
+
+    // You: a faint light; brush past the rope and it swings
+    var you = document.querySelector(".you"), lx = 0, lt = 0;
+    addEventListener("pointermove", function (e) {
+      you.classList.add("is-here");
+      you.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+      var now = performance.now(), dt = Math.max(16, now - lt);
+      var vx = lt ? (e.clientX - lx) / dt * 1000 : 0;
+      lx = e.clientX; lt = now;
+      if (!reduced) nudge({ x: e.clientX, y: e.clientY }, Math.max(-1500, Math.min(1500, vx)));
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { you.classList.remove("is-here"); });
+    addEventListener("pointerdown", function (e) {
+      if (!reduced) nudge({ x: e.clientX, y: e.clientY }, e.clientX < innerWidth / 2 ? 600 : -600);
+    });
+  })();
+  </script>
+</body>
+</html>
