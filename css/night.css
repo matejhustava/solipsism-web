@@ -1,0 +1,81 @@
+/* Shared pieces of the "night" pages (404, head): street lamp, motes, ground fog, inked text.
+   Used together with js/night.js. Pages set the lamp's size and position. */
+
+body { --lit: 1; }
+
+/* ----- Street lamp ----- */
+.lamp {
+  position: relative; height: min(86svh, 820px); aspect-ratio: 40 / 100;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  animation: lamp-in 2.4s var(--ease) both;
+}
+@keyframes lamp-in { from { opacity: 0; transform: translateY(30px); filter: blur(6px); } }
+.lamp:focus-visible { outline-offset: 12px; }
+.lamp__ink {
+  position: absolute; inset: 0; background: #3a3936;
+  -webkit-mask: url("../assets/img/ink-lamp.svg") center / contain no-repeat;
+  mask: url("../assets/img/ink-lamp.svg") center / contain no-repeat;
+}
+/* The ink catches the light: a lit copy of the drawing, brightest around the flame */
+.lamp__ink--lit {
+  background: radial-gradient(70% 26% at 50% 30%, #e8e4dc 0%, #b9c6d1 22%, #6d7a86 50%, rgba(58, 57, 54, 0) 100%);
+  opacity: var(--lit);
+}
+.lamp__halo, .lamp__core, .lamp__cone, .lamp__pool { position: absolute; pointer-events: none; opacity: var(--lit); }
+.lamp__core {
+  left: 50%; top: 30%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff 0%, rgba(214, 230, 242, .9) 25%, rgba(126, 166, 200, .35) 55%, transparent 72%);
+  filter: blur(2px); mix-blend-mode: screen;
+}
+.lamp__halo {
+  left: 50%; top: 30%; width: 900%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(126, 166, 200, .28) 0%, rgba(126, 166, 200, .09) 14%, rgba(126, 166, 200, .03) 32%, transparent 55%);
+}
+.lamp__cone {
+  left: 50%; top: 31%; width: 520%; height: 72%; transform: translateX(-50%);
+  background: conic-gradient(from 155deg at 50% 0,
+    transparent 0deg, rgba(126, 166, 200, .07) 8deg, rgba(126, 166, 200, .18) 20deg,
+    rgba(126, 166, 200, .22) 25deg, rgba(126, 166, 200, .18) 30deg, rgba(126, 166, 200, .07) 42deg, transparent 50deg);
+  -webkit-mask-image: linear-gradient(#000 20%, rgba(0, 0, 0, .35) 85%, transparent);
+  mask-image: linear-gradient(#000 20%, rgba(0, 0, 0, .35) 85%, transparent);
+  filter: blur(6px); mix-blend-mode: screen;
+}
+.lamp__pool {
+  left: 50%; bottom: -4%; width: 620%; height: 14%; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(126, 166, 200, .2), rgba(126, 166, 200, .05) 45%, transparent 70%);
+  filter: blur(4px);
+}
+
+/* Moths and dust, drawn by js/night.js */
+.motes { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+
+/* Fog that lies on the ground and rolls through the lamplight */
+.groundfog { position: fixed; inset: auto 0 0; height: 45svh; z-index: 4; pointer-events: none; overflow: hidden; }
+.groundfog span {
+  position: absolute; inset: 0 -100% 0 0;
+  background: url("../assets/img/fog.svg") 0 100% / 900px 900px repeat-x;
+  -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%);
+  opacity: .11; animation: roll 90s linear infinite;
+}
+.groundfog span + span { opacity: .08; background-size: 1300px 1300px; animation-duration: 140s; animation-direction: reverse; bottom: -8%; }
+@keyframes roll { to { transform: translateX(-50%); } }
+
+/* ----- Text that inks itself in, letter by letter (Night.ink) ----- */
+.ink .w { display: inline-block; white-space: nowrap; }
+.ink .ch {
+  display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(.15em);
+  animation: ink-in 1.6s var(--ease) forwards;
+}
+@keyframes ink-in { 60% { filter: blur(1px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes fade { from { opacity: 0; } }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Small logo back to the main page */
+.home { position: fixed; top: 1.2rem; left: var(--pad); z-index: 10; width: 64px; opacity: .7; transition: opacity .4s, background .4s; }
+.home:hover { opacity: 1; background: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
+  .ink .ch { animation: none; opacity: 1; filter: none; transform: none; }
+}

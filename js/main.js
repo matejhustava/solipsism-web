@@ -243,6 +243,17 @@
   );
   $$(".reveal").forEach((el) => io.observe(el));
 
+  /* ---------- "It's all in your head": fade everything out, then open head.html ---------- */
+  $("#in-your-head").addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    const href = e.currentTarget.href;
+    document.body.classList.add("is-leaving");
+    setTimeout(() => (location.href = href), 1100);
+  });
+  // Coming back with the browser's back button restores the page from cache: undo the fade
+  addEventListener("pageshow", () => document.body.classList.remove("is-leaving"));
+
   /* ---------- Misc ---------- */
   $("#copy-bio").addEventListener("click", async (e) => {
     await navigator.clipboard.writeText($("#bio-short").textContent);
