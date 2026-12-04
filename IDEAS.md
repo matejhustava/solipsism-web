@@ -9,6 +9,7 @@ Feature ideas for the site that fit its look: lamplit streets, fog, ink lamps, "
 3. **Night-aware page.** Between dusk and dawn in Banská Bystrica (worked out from the real sunset time), the site gets darker and foggier, and a small line appears: *"It is night in Banská Bystrica. Carpe noctem."* During the day it could say *"The lamps are off. Come back after dark."*
 4. DONE **"It's all in your head" mode.** A hidden toggle, maybe triggered by typing `solipsism` or clicking the about quote, that takes you to easter egg page with a lamp.
    DONE **"Carpe noctem" mode.** A hidden toggle, that takes you to easter egg page with a rope
+   DONE **"Carpe noctem" in footer mode.** A hidden toggle, that takes you to easter egg page with a mirror
 
 ## Music
 
