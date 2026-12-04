@@ -29,9 +29,9 @@
     <a class="nav__logo logo-mask" href="#top" aria-label="Solipsism — home"></a>
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span></button>
     <nav class="nav__menu" id="nav-menu">
+      <a href="#about" data-i18n="nav.about">About</a>
       <a href="#music" data-i18n="nav.music">Music</a>
       <a href="#live" data-i18n="nav.live">Live</a>
-      <a href="#about" data-i18n="nav.about">About</a>
       <a href="#video" data-i18n="nav.video">Video</a>
       <a href="#merch" data-i18n="nav.merch">Merch</a>
       <a href="#press" data-i18n="nav.press">Press</a>
@@ -55,7 +55,26 @@
           <a class="btn" href="#live" data-i18n="hero.live">Live dates</a>
         </div>
       </div>
-      <a class="hero__scroll" href="#music" aria-label="Scroll down"></a>
+      <a class="hero__scroll" href="#about" aria-label="Scroll down"></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <figure class="about__photo">
+        <img src="assets/img/band-photo.jpg" alt="Solipsism — five members seated apart in an empty, dark cinema" width="1200" height="798" loading="lazy">
+        <figcaption class="about__quote" data-i18n="about.quote">It's all in your head.</figcaption>
+      </figure>
+      <div class="wrap about__text">
+        <h2 class="section__title reveal" data-i18n="about.title">About</h2>
+        <div class="about__cols reveal">
+          <p class="lead" data-i18n="about.p1"></p>
+          <div>
+            <p data-i18n="about.p2"></p>
+            <p data-i18n="about.p3"></p>
+            <p class="about__motto" data-i18n="about.motto">Carpe noctem.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- LATEST RELEASE -->
@@ -89,25 +108,6 @@
       <div class="wrap">
         <h2 class="section__title reveal" data-i18n="live.title">Live</h2>
         <ol class="shows reveal" id="shows"></ol>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <figure class="about__photo">
-        <img src="assets/img/band-photo.jpg" alt="Solipsism — five members seated apart in an empty, dark cinema" width="1200" height="798" loading="lazy">
-        <figcaption class="about__quote" data-i18n="about.quote">It's all in your head.</figcaption>
-      </figure>
-      <div class="wrap about__text">
-        <h2 class="section__title reveal" data-i18n="about.title">About</h2>
-        <div class="about__cols reveal">
-          <p class="lead" data-i18n="about.p1"></p>
-          <div>
-            <p data-i18n="about.p2"></p>
-            <p data-i18n="about.p3"></p>
-            <p class="about__motto" data-i18n="about.motto">Carpe noctem.</p>
-          </div>
-        </div>
       </div>
     </section>
 
