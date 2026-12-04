@@ -58,9 +58,36 @@
     const sec = $("#gallery");
     sec.hidden = S.gallery.length < 3; // shown once there are enough photos
     $("#gallery-grid").innerHTML = S.gallery
-      .map((g, i) => `<li><img src="${g.src}" alt="${esc(g.alt[lang])}" loading="lazy" data-lightbox="${i}"></li>`)
+      .map((g, i) => `<li><img src="${g.src}" alt="${esc(g.alt[lang])}" width="${g.w}" height="${g.h}" loading="lazy" data-lightbox="${i}"${g.credit ? ` title="${t("gallery.photo")}: ${esc(g.credit)}"` : ""}></li>`)
       .join("");
+    collapseGallery();
   }
+
+  /* Gallery starts at half its height, faded out, with a "More photos" button */
+  let galleryOpen = false;
+  function collapseGallery() {
+    const frame = $("#gallery-frame"), more = $("#gallery-more");
+    const half = $("#gallery-grid").offsetHeight / 2;
+    const collapse = !galleryOpen && half > 250;
+    frame.classList.toggle("is-collapsed", collapse);
+    frame.style.maxHeight = collapse ? half + "px" : "";
+    more.parentElement.hidden = !collapse;
+  }
+  $("#gallery-more").addEventListener("click", () => {
+    const frame = $("#gallery-frame");
+    galleryOpen = true;
+    frame.style.maxHeight = frame.scrollHeight + "px";
+    frame.classList.remove("is-collapsed");
+    $("#gallery-more").parentElement.hidden = true;
+    const done = (e) => {
+      if (e.target !== frame || e.propertyName !== "max-height") return;
+      frame.style.maxHeight = "";
+      frame.removeEventListener("transitionend", done);
+    };
+    frame.addEventListener("transitionend", done);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) frame.style.maxHeight = "";
+  });
+  window.addEventListener("resize", () => !galleryOpen && collapseGallery());
 
   let currentVideo = 0;
   function renderVideos() {
@@ -116,7 +143,13 @@
     const vb = e.target.closest("[data-video]");
     if (vb) { currentVideo = +vb.dataset.video; renderVideos(); }
     const lb = e.target.closest("[data-lightbox]");
-    if (lb) { const box = $("#lightbox"); $("img", box).src = lb.src; $("img", box).alt = lb.alt; box.showModal(); }
+    if (lb) {
+      const box = $("#lightbox"), cap = $(".lightbox__credit", box), credit = S.gallery[+lb.dataset.lightbox].credit;
+      $("img", box).src = lb.src; $("img", box).alt = lb.alt;
+      cap.textContent = credit ? `${t("gallery.photo")}: ${credit}` : "";
+      cap.hidden = !credit;
+      box.showModal();
+    }
   });
   function openRelease(r) {
     $("#modal-body").innerHTML = `

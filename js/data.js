@@ -80,8 +80,19 @@ window.SITE = {
   ],
 
   gallery: [
-    { src: "assets/img/band-photo.jpg", alt: { en: "Solipsism in an empty cinema", sk: "Solipsism v prázdnom kine" }, credit: "" },
-    // TODO: add live & promo photos here
+    { src: "assets/img/band-photo.jpg", w: 1200, h: 798, alt: { en: "Solipsism in an empty cinema", sk: "Solipsism v prázdnom kine" }, credit: "" },
+    { src: "assets/img/release-show/IMG_8648.JPG", w: 1362, h: 2048, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8649.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8650.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8651.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8652.JPG", w: 1600, h: 1064, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8653.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8654.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8655.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8656.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8657.JPG", w: 1362, h: 2048, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8658.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
+    { src: "assets/img/release-show/IMG_8659.JPG", w: 2048, h: 1362, alt: { en: "Solipsism live at the album release show", sk: "Solipsism naživo na krste albumu" }, credit: "Stefan Simuni" },
   ],
 
   merch: [

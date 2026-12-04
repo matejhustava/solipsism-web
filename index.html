@@ -32,6 +32,7 @@
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#music" data-i18n="nav.music">Music</a>
       <a href="#live" data-i18n="nav.live">Live</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
       <a href="#video" data-i18n="nav.video">Video</a>
       <a href="#merch" data-i18n="nav.merch">Merch</a>
       <a href="#press" data-i18n="nav.press">Press</a>
@@ -115,7 +116,10 @@
     <section class="section gallery" id="gallery" hidden>
       <div class="wrap">
         <h2 class="section__title reveal" data-i18n="gallery.title">Gallery</h2>
-        <ul class="gallery__grid" id="gallery-grid"></ul>
+        <div class="gallery__frame" id="gallery-frame">
+          <ul class="gallery__grid" id="gallery-grid"></ul>
+        </div>
+        <p class="center gallery__more"><button class="btn" id="gallery-more" data-i18n="gallery.more">More photos</button></p>
       </div>
     </section>
 
@@ -180,8 +184,9 @@
 
   <!-- Lightbox -->
   <dialog class="lightbox" id="lightbox">
-    <button class="modal__close" aria-label="Close">×</button>
+    <button class="modal__close btn btn--sm" data-i18n="gallery.close">Close</button>
     <img alt="">
+    <p class="lightbox__credit label" hidden></p>
   </dialog>
 
   <script src="js/data.js"></script>
