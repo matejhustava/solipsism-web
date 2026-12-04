@@ -142,15 +142,18 @@
       <div class="wrap">
         <h2 class="section__title reveal" data-i18n="press.title">Press kit</h2>
         <p class="press__intro reveal" data-i18n="press.text"></p>
-        <ul class="press__grid reveal">
-          <li><span class="label" data-i18n="press.logo">Logo</span><a href="assets/img/logo.jpg" download data-i18n="press.download">Download</a></li>
-          <li><span class="label" data-i18n="press.photo">Band photo</span><a href="assets/img/band-photo.jpg" download data-i18n="press.download">Download</a></li>
-          <li><span class="label" data-i18n="press.covers">Album covers</span>
-            <span class="press__links"><a href="assets/img/cover-pedagogy.jpg" download>2026</a><a href="assets/img/cover-our-night.jpg" download>2022</a><a href="assets/img/cover-trhliny.jpg" download>2020</a></span></li>
-          <li class="press__bio"><span class="label" data-i18n="press.bio">Short bio</span>
-            <p id="bio-short" data-i18n="press.bioShort"></p>
-            <button class="link" id="copy-bio" data-i18n="press.copy">Copy</button></li>
-        </ul>
+        <ol class="press__list reveal">
+          <li><span class="press__name" data-i18n="press.logo">Logo</span>
+            <span class="press__act"><a class="btn btn--sm" href="assets/img/logo.jpg" download data-i18n="press.download">Download</a></span></li>
+          <li><span class="press__name" data-i18n="press.photo">Band photo</span>
+            <span class="press__act"><a class="btn btn--sm" href="assets/img/band-photo.jpg" download data-i18n="press.download">Download</a></span></li>
+          <li><span class="press__name" data-i18n="press.covers">Album covers</span>
+            <span class="press__act"><a class="btn btn--sm" href="assets/img/cover-pedagogy.jpg" download>2026</a><a class="btn btn--sm" href="assets/img/cover-our-night.jpg" download>2022</a><a class="btn btn--sm" href="assets/img/cover-trhliny.jpg" download>2020</a></span></li>
+          <li class="press__bio">
+            <div><span class="press__name" data-i18n="press.bio">Short bio</span>
+              <p id="bio-short" data-i18n="press.bioShort"></p>
+              <button class="btn btn--sm" id="copy-bio" data-i18n="press.copy">Copy</button></div></li>
+        </ol>
       </div>
     </section>
 

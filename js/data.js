@@ -75,8 +75,8 @@ window.SITE = {
 
   videos: [
     { id: "W-Ir2px8-zY", title: "Gallowswaltz" },
-    { id: "iPV_wt1mWxQ", title: "(V)Zostup tragédie — Live" },
     { id: "BHbGikkvNlw", title: "On Facing Outwards" },
+    { id: "_v1aUGWzGmA", title: "Don't Follow Me, I'm Lost" },
   ],
 
   gallery: [

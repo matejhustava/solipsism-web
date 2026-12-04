@@ -96,7 +96,7 @@
       youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path fill="currentColor" d="M10 9v6l5-3z"/>',
     };
     $("#socials").innerHTML = Object.entries(S.socials)
-      .map(([k, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${icons[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>` : ""}<span>${names[k] || k}</span></a></li>`)
+      .map(([k, url]) => `<li><a class="btn" href="${url}" target="_blank" rel="noopener">${icons[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>` : ""}<span>${names[k] || k}</span></a></li>`)
       .join("");
   }
 
