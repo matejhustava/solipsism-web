@@ -3,131 +3,196 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Working on this — Solipsism</title>
-  <meta name="description" content="Solipsism's website is being worked on. We'll be back soon.">
-  <meta name="robots" content="noindex">
+  <title>Solipsism — Negative Black Metal from Banská Bystrica</title>
+  <meta name="description" content="Solipsism: negative black metal from the lamplit streets of Banská Bystrica, Slovakia. New album Pedagogy for the Existentially Exhausted out now.">
   <meta name="theme-color" content="#0b0b0c">
-  <script>
-    (function () {
-      var seg = location.pathname.split("/")[1];
-      var root = /\.github\.io$/.test(location.hostname) && seg && seg.indexOf(".") < 0 ? "/" + seg + "/" : "/";
-      if (location.protocol === "file:") root = "./";
-      var b = document.createElement("base"); b.href = root; document.head.appendChild(b);
-    })();
-  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solipsism band">
+  <meta property="og:description" content="Negative black metal bandfrom the lamplit streets of Banská Bystrica, Slovakia.">
+  <meta property="og:image" content="assets/img/band-photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap&subset=latin-ext">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/night.css">
-  <style>
-    html, body { height: 100%; }
-    @media (min-width: 821px) { html, body { overflow: hidden; } }
-
-    .void {
-      position: relative; min-height: 100svh; display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: end;
-      padding: 0 var(--pad); max-width: 1400px; margin-inline: auto;
-    }
-    .lamp { justify-self: center; align-self: end; }
-    .void__ghost {
-      position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none;
-      font: italic 400 clamp(10rem, 34vw, 34rem)/1 var(--serif); letter-spacing: -.04em;
-      color: transparent; -webkit-text-stroke: 1px rgba(232, 228, 220, .085);
-      filter: blur(1.5px); user-select: none; animation: ghost 30s ease-in-out infinite alternate;
-    }
-    @keyframes ghost { from { transform: translate(-2%, 1%) scale(1); opacity: .6; } to { transform: translate(2%, -1%) scale(1.04); opacity: 1; } }
-    .words { position: relative; z-index: 5; align-self: center; padding: 6rem 0 4rem; max-width: 40rem; }
-    .words .label { margin-bottom: 2rem; animation: fade 2s 1s var(--ease) both; }
-    .words h1 { font: 400 clamp(2.6rem, 6.2vw, 5.6rem)/1.02 var(--serif); letter-spacing: .005em; }
-    .words h1 .l2 { display: block; font-style: italic; color: var(--muted); margin-top: .35em; font-size: .62em; line-height: 1.15; }
-    .words__cta { display: flex; flex-wrap: wrap; gap: 2.6rem; margin-top: 3.2rem; animation: fade 2s 5.4s var(--ease) both; }
-    .words__hint { margin-top: 2.2rem; font-style: italic; color: #55534e; font-size: 1rem; animation: fade 3s 9s both; }
-    .words h1, .words__dark { transition: opacity 1.2s, filter 1.2s; }
-    .words__dark {
-      position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-      font: italic 400 clamp(2rem, 4.6vw, 4rem)/1.1 var(--serif); color: var(--accent);
-      opacity: 0; filter: blur(10px); pointer-events: none;
-    }
-    body.is-dark .words h1, body.is-dark .words .label, body.is-dark .words__cta, body.is-dark .words__hint { opacity: .04; filter: blur(4px); transition: opacity 1.2s, filter 1.2s; }
-    body.is-dark .words__dark { opacity: 1; filter: none; transition-delay: .9s; }
-    body.is-dark .void__ghost { -webkit-text-stroke-color: rgba(126, 166, 200, .09); }
-    @media (max-width: 820px) {
-      .void { display: flex; flex-direction: column; justify-content: space-between; }
-      .words { padding: 5.5rem 0 1rem; text-align: center; margin-inline: auto; }
-      .words .label { margin-bottom: 1.2rem; }
-      .words h1 { font-size: clamp(2.3rem, 10vw, 3.4rem); }
-      .words__cta { justify-content: center; gap: 1.6rem 2.2rem; margin-top: 2rem; }
-      .words__hint { margin-top: 1.2rem; }
-      .lamp { order: 2; align-self: center; height: max(280px, min(48svh, 460px)); flex: none; margin-top: 1rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/main.css?v=3">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MusicGroup","name":"Solipsism","genre":"Black metal","foundingDate":"2018","foundingLocation":{"@type":"Place","name":"Banská Bystrica, Slovakia"},
+   "sameAs":["https://solipsismband.bandcamp.com","https://instagram.com/solipsism.band","https://www.facebook.com/solipsismband/","https://www.youtube.com/@solipsism5715"]}
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
+  <div class="carry" aria-hidden="true"><span class="carry__dark"></span><span class="carry__glow"></span></div>
   <div class="fog" aria-hidden="true"><div class="fog__layer fog__layer--far"><i></i></div><div class="fog__layer fog__layer--near"><i></i></div></div>
-  <div class="void__ghost" aria-hidden="true">SOON</div>
 
-  <a class="home logo-mask" href="band.html" aria-label="Solipsism — full site"></a>
-
-  <main class="void">
-    <button class="lamp" id="lamp" aria-label="Street lamp"></button>
-    <div class="words">
-      <p class="label" data-t="kicker">Solipsism · Website update</p>
-      <h1><span class="sr" data-t="sr"></span><span aria-hidden="true" class="l1"></span><span aria-hidden="true" class="l2"></span></h1>
-      <p class="words__dark" aria-live="polite" data-t="dark"></p>
-      <div class="words__cta">
-        <a class="btn" href="https://solipsismband.bandcamp.com" target="_blank" rel="noopener" data-t="listen">Listen on Bandcamp</a>
+  <header class="nav" id="nav">
+    <a class="nav__logo logo-mask" href="#top" aria-label="Solipsism — home"></a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav__menu" id="nav-menu">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#music" data-i18n="nav.music">Music</a>
+      <a href="#live" data-i18n="nav.live">Live</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#video" data-i18n="nav.video">Video</a>
+      <a href="#merch" data-i18n="nav.merch">Merch</a>
+      <a href="#press" data-i18n="nav.press">Press</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en">EN</button><span aria-hidden="true">/</span><button data-lang="sk">SK</button>
       </div>
-      <p class="words__hint" data-t="hint">Touch the lamp.</p>
-    </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__fog" aria-hidden="true"><span></span><span></span></div>
+      <div class="hero__lamp" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <h1 class="hero__logo"><span class="logo-mask" role="img" aria-label="Solipsism"></span></h1>
+        <p class="hero__tagline label" data-i18n="hero.tagline">Negative black metal from the lamplit streets of Banská Bystrica</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#music" data-i18n="hero.listen">Listen</a>
+          <a class="btn" href="#live" data-i18n="hero.live">Live dates</a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#about" aria-label="Scroll down"></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <figure class="about__photo">
+        <img src="assets/img/band-photo.jpg" alt="Solipsism — five members seated apart in an empty, dark cinema" width="1200" height="798" loading="lazy">
+        <figcaption class="about__quote"><a href="head.html" id="in-your-head" data-i18n="about.quote">It's all in your head.</a></figcaption>
+      </figure>
+      <div class="wrap about__text">
+        <h2 class="section__title reveal" data-i18n="about.title">About</h2>
+        <div class="about__cols reveal">
+          <p class="lead" data-i18n="about.p1"></p>
+          <div>
+            <p data-i18n="about.p2"></p>
+            <p data-i18n="about.p3"></p>
+            <p class="about__motto"><a href="attic.html" id="carpe-noctem" data-i18n="about.motto">Carpe noctem.</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST RELEASE -->
+    <section class="section release" id="music">
+      <div class="wrap release__grid">
+        <div class="release__art reveal">
+          <img src="assets/img/cover-pedagogy.jpg" alt="Pedagogy for the Existentially Exhausted — album cover" width="1200" height="1200" loading="lazy">
+        </div>
+        <div class="release__info reveal">
+          <p class="label accent" data-i18n="release.kicker">New album · 23 May 2026</p>
+          <h2 class="release__title">Pedagogy for the Existentially Exhausted</h2>
+          <p class="release__quote" data-i18n="release.quote">“Embrace your own negativity.”</p>
+          <p data-i18n="release.text"></p>
+          <iframe class="bc-player" title="Pedagogy for the Existentially Exhausted — Bandcamp player" loading="lazy"
+            src="https://bandcamp.com/EmbeddedPlayer/album=4080137917/size=large/bgcol=151517/linkcol=7ea6c8/artwork=none/tracklist=false/transparent=true/"></iframe>
+          <a class="btn btn--solid" href="https://solipsismband.bandcamp.com/album/pedagogy-for-the-existentially-exhausted" target="_blank" rel="noopener" data-i18n="release.buy">Buy on Bandcamp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOGRAPHY -->
+    <section class="section disco">
+      <div class="wrap">
+        <h2 class="section__title reveal" data-i18n="disco.title">Discography</h2>
+        <ul class="disco__grid" id="disco-grid"></ul>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section class="section live" id="live">
+      <div class="wrap">
+        <h2 class="section__title reveal" data-i18n="live.title">Live</h2>
+        <ol class="shows reveal" id="shows"></ol>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery" hidden>
+      <div class="wrap">
+        <h2 class="section__title reveal" data-i18n="gallery.title">Gallery</h2>
+        <div class="gallery__frame" id="gallery-frame">
+          <ul class="gallery__grid" id="gallery-grid"></ul>
+        </div>
+        <p class="center gallery__more"><button class="btn" id="gallery-more" data-i18n="gallery.more">More photos</button></p>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="section video" id="video">
+      <div class="wrap">
+        <h2 class="section__title reveal" data-i18n="video.title">Video</h2>
+        <div class="video__main reveal" id="video-main"></div>
+        <ul class="video__list" id="video-list"></ul>
+      </div>
+    </section>
+
+    <!-- MERCH -->
+    <section class="section merch" id="merch">
+      <div class="wrap">
+        <h2 class="section__title reveal" data-i18n="merch.title">Merch</h2>
+        <ul class="merch__grid" id="merch-grid"></ul>
+        <p class="center"><a class="btn" href="https://solipsismband.bandcamp.com/merch" target="_blank" rel="noopener" data-i18n="merch.all">All merch on Bandcamp</a></p>
+      </div>
+    </section>
+
+    <!-- PRESS -->
+    <section class="section press" id="press">
+      <div class="wrap">
+        <h2 class="section__title reveal" data-i18n="press.title">Press kit</h2>
+        <p class="press__intro reveal" data-i18n="press.text"></p>
+        <ol class="press__list reveal">
+          <li><span class="press__name" data-i18n="press.logo">Logo</span>
+            <span class="press__act"><a class="btn btn--sm" href="assets/img/logo.jpg" download data-i18n="press.download">Download</a></span></li>
+          <li><span class="press__name" data-i18n="press.photo">Band photo</span>
+            <span class="press__act"><a class="btn btn--sm" href="assets/img/band-photo.jpg" download data-i18n="press.download">Download</a></span></li>
+          <li><span class="press__name" data-i18n="press.covers">Album covers</span>
+            <span class="press__act"><a class="btn btn--sm" href="assets/img/cover-pedagogy.jpg" download>2026</a><a class="btn btn--sm" href="assets/img/cover-our-night.jpg" download>2022</a><a class="btn btn--sm" href="assets/img/cover-trhliny.jpg" download>2020</a></span></li>
+          <li class="press__bio">
+            <div><span class="press__name" data-i18n="press.bio">Short bio</span>
+              <p id="bio-short" data-i18n="press.bioShort"></p>
+              <button class="btn btn--sm" id="copy-bio" data-i18n="press.copy">Copy</button></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap center">
+        <h2 class="section__title reveal" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.text">Booking, press and everything else:</p>
+        <p><a class="contact__mail" id="mail" href="#"></a></p>
+        <ul class="socials" id="socials"></ul>
+      </div>
+    </section>
   </main>
 
-  <div class="groundfog" aria-hidden="true"><span></span><span></span></div>
+  <footer class="footer">
+    <p>© <span id="year"></span> <span data-i18n="footer.rights">Solipsism. Banská Bystrica, Slovakia.</span> <a class="accent footer__door" href="mirror.html" id="carpe-noctem-footer">Carpe noctem.</a></p>
+  </footer>
 
-  <script src="js/night.js"></script>
-  <script>
-  (function () {
-    "use strict";
-    var S = Night.strings({
-      en: {
-        kicker: "Solipsism · Website update",
-        l1: "We're working on this.",
-        l2: "We'll be back soon.",
-        dark: "Carpe noctem.",
-        site: "Visit the full site",
-        listen: "Listen on Bandcamp",
-        hint: "Touch the lamp.",
-        lampOn: "Street lamp. Turn it off",
-        lampOff: "Street lamp. Turn it on"
-      },
-      sk: {
-        kicker: "Solipsism · Aktualizácia webu",
-        l1: "Pracujeme na tom.",
-        l2: "Čoskoro sme späť.",
-        dark: "Carpe noctem.",
-        site: "Navštíviť celý web",
-        listen: "Počúvať na Bandcampe",
-        hint: "Dotkni sa lampy.",
-        lampOn: "Pouličná lampa. Zhasnúť",
-        lampOff: "Pouličná lampa. Rozsvietiť"
-      }
-    });
+  <!-- Release modal -->
+  <dialog class="modal" id="release-modal" aria-labelledby="modal-title">
+    <button class="modal__close" aria-label="Close">×</button>
+    <div class="modal__body" id="modal-body"></div>
+  </dialog>
 
-    document.querySelectorAll("[data-t]").forEach(function (el) {
-      var k = el.dataset.t;
-      el.textContent = k === "sr" ? S.l1 + " " + S.l2 : S[k];
-    });
-    var end = Night.ink(document.querySelector(".l1"), S.l1, { delay: 1.6, step: .05 });
-    Night.ink(document.querySelector(".l2"), S.l2, { delay: end + 1.1, step: .035 });
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox">
+    <button class="modal__close btn btn--sm" data-i18n="gallery.close">Close</button>
+    <img alt="">
+    <p class="lightbox__credit label" hidden></p>
+  </dialog>
 
-    Night.lamp(document.getElementById("lamp"), {
-      labels: { on: S.lampOn, off: S.lampOff },
-      onToggle: function (on) { document.body.classList.toggle("is-dark", !on); }
-    });
-    Night.fogFollow();
-  })();
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
